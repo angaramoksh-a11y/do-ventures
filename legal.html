@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" type="image/svg+xml" href="./assets/do-ventures-logo-ink.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Use &mdash; Do Ventures</title>
+<meta name="description" content="Terms of Use for the Do Ventures website &mdash; the terms that govern your use of doventures.vc and its materials.">
+
+<script>
+/* Match the home: add the animation class before first paint so scroll-reveal
+   never flashes; never hide content when motion is reduced or JS never runs. */
+(function () {
+  try {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) document.documentElement.classList.add('anim');
+    if (/[?&]qa=1/.test(location.search)) document.documentElement.style.scrollBehavior = 'auto';
+  } catch (e) {}
+})();
+</script>
+
+<link rel="stylesheet" href="./assets/site.css">
+
+<!-- Page-scoped long-form layout — reuses the shared tokens only (no new colors,
+     no new type sizes). Everything pulls from :root in site.css. -->
+<style>
+  .legal-hero { background: var(--cream); border-bottom: 1px solid var(--sand); }
+  .legal-hero .wrap { padding-block: clamp(48px, 8vw, 96px); }
+  .legal-hero h1 {
+    font-family: var(--display); font-weight: 500; font-size: var(--h1);
+    letter-spacing: -0.035em; line-height: 0.94; color: var(--ink); margin: 14px 0 0;
+  }
+  .legal-hero .lede { max-width: 62ch; }
+  .legal-meta {
+    display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 30px;
+    font-family: var(--mono); font-size: var(--eyebrow); letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-dim);
+  }
+  .legal-meta b { color: var(--green-deep); font-weight: 700; }
+
+  /* two-column: sticky section index + long-form article */
+  .legal-body { display: grid; grid-template-columns: 232px 1fr; gap: clamp(28px, 4vw, 72px); align-items: start; }
+  .legal-nav { position: sticky; top: calc(var(--nav-h) + 28px); }
+  .legal-nav .lk {
+    font-family: var(--mono); font-size: var(--eyebrow); letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-dim); margin: 0 0 16px;
+  }
+  .legal-nav ol { list-style: none; margin: 0; padding: 0; counter-reset: sec; }
+  .legal-nav li { counter-increment: sec; }
+  .legal-nav a {
+    display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: baseline;
+    padding: 8px 0; font-size: var(--h6); color: var(--ink-muted); line-height: 1.3;
+    border-top: 1px solid var(--sand); transition: color .15s ease, padding-left .15s ease;
+  }
+  .legal-nav li:first-child a { border-top: none; }
+  .legal-nav a::before {
+    content: counter(sec, decimal-leading-zero); font-family: var(--mono); font-size: var(--eyebrow);
+    letter-spacing: 0.08em; color: var(--green-deep); font-weight: 700;
+  }
+  .legal-nav a:hover { color: var(--ink); padding-left: 4px; }
+
+  .legal-article { max-width: 74ch; min-width: 0; }
+  .legal-sec { padding-top: clamp(30px, 4vw, 44px); margin-top: clamp(30px, 4vw, 44px); border-top: 1px solid var(--sand); scroll-margin-top: calc(var(--nav-h) + 24px); }
+  .legal-sec:first-child { padding-top: 0; margin-top: 0; border-top: none; }
+  .legal-sec .snum {
+    font-family: var(--mono); font-size: var(--eyebrow); letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--green-deep); font-weight: 700; display: block; margin-bottom: 12px;
+  }
+  .legal-sec h2 {
+    font-family: var(--display); font-weight: 500; font-size: var(--h3);
+    letter-spacing: -0.015em; line-height: 1.12; color: var(--ink);
+  }
+  .legal-sec p {
+    margin: 16px 0 0; color: var(--ink-muted); font-size: var(--p); line-height: var(--lh-body);
+  }
+  .legal-sec p b { color: var(--ink); font-weight: 600; }
+  .legal-sec a.inl { color: var(--green-deep); border-bottom: 1px solid rgba(75,122,75,0.35); }
+  .legal-sec a.inl:hover { color: var(--ink); border-color: var(--ink); }
+
+  /* load-bearing ALL-CAPS disclaimers — verbatim, given emphasis, never altered */
+  .legal-callout {
+    margin: 20px 0 0; display: flex; align-items: flex-start; gap: 16px;
+    border: 1px solid var(--sand); border-left: 3px solid var(--green); border-radius: var(--radius);
+    background: var(--white); padding: 20px 24px;
+  }
+  .legal-callout .ck {
+    font-family: var(--mono); font-size: var(--eyebrow); letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--green-deep); font-weight: 700; flex: none; padding-top: 3px;
+  }
+  .legal-callout p { margin: 0; color: var(--ink); font-size: var(--p); line-height: 1.55; font-weight: 500; }
+
+  .legal-foot-note {
+    margin-top: clamp(34px, 5vw, 52px); padding-top: 22px; border-top: 1px solid var(--sand);
+    font-family: var(--mono); font-size: var(--eyebrow); letter-spacing: 0.06em; color: var(--ink-dim);
+    display: flex; flex-wrap: wrap; gap: 8px 26px;
+  }
+
+  @media (max-width: 860px) {
+    .legal-body { grid-template-columns: 1fr; gap: 0; }
+    .legal-nav {
+      position: static; margin-bottom: 36px; padding: 20px 22px;
+      background: var(--cream); border: 1px solid var(--sand); border-radius: var(--radius);
+    }
+    .legal-article { max-width: none; }
+  }
+</style>
+
+<div class="ribbon" aria-hidden="true"><span class="full">Storyboard &mdash; Do Ventures</span><span class="short">SB &middot; Do</span></div>
+
+<header class="header">
+  <nav aria-label="Primary">
+    <a class="brand" href="./index.html#top" aria-label="Do Ventures home">
+      <img src="./assets/do-ventures-logo-ink.svg" alt="Do Ventures" width="39" height="30">
+      <span class="tag">Fund&nbsp;I &middot; est.&nbsp;2020</span>
+    </a>
+    <div class="nav-links">
+      <a href="./index.html#about">About</a>
+      <a href="./index.html#culture">Culture</a>
+      <a href="./index.html#portfolio">Portfolio</a>
+      <a href="./index.html#news">Insights</a>
+      <a href="./index.html#impact">Impact</a>
+      <a class="nav-cta" href="./index.html#submit">Submit your startup</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ================= LEGAL HERO ================= -->
+  <section class="legal-hero">
+    <div class="wrap">
+      <p class="eyebrow" style="margin:0;"><span class="num">&sect;</span> Legal &middot; Terms of Use <span class="line"></span></p>
+      <h1>Terms of Use</h1>
+      <p class="lede">These terms govern your use of the Do Ventures website. By visiting doventures.vc, you acknowledge that you have read and agree to them.</p>
+      <div class="legal-meta">
+        <span>Effective&nbsp;date &middot; <b>September&nbsp;8,&nbsp;2020</b></span>
+        <span>Applies to &middot; <b>doventures.vc</b></span>
+        <span>&copy;&nbsp;2020 Do Ventures &middot; All Rights Reserved</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BODY ================= -->
+  <section class="sec-pad-sm">
+    <div class="wrap legal-body">
+
+      <!-- sticky section index -->
+      <nav class="legal-nav" aria-label="On this page">
+        <p class="lk">On this page</p>
+        <ol>
+          <li><a href="#terms-of-use">Terms of Use</a></li>
+          <li><a href="#materials">Materials</a></li>
+          <li><a href="#third-party-sites">Third-Party Sites</a></li>
+          <li><a href="#no-offer">No Offer, Solicitation or Advice</a></li>
+          <li><a href="#who-we-are">Who We Are</a></li>
+          <li><a href="#restrictions">Restrictions on Use; No License</a></li>
+          <li><a href="#submitting">Submitting a Business Plan or Other Confidential Information</a></li>
+          <li><a href="#liability">Limitation of Liability</a></li>
+          <li><a href="#modification">Modification of these Terms</a></li>
+        </ol>
+      </nav>
+
+      <!-- long-form article — load-bearing disclaimers kept verbatim -->
+      <article class="legal-article">
+
+        <section class="legal-sec reveal" id="terms-of-use">
+          <span class="snum">01 &middot; Terms of Use</span>
+          <h2>Terms of Use</h2>
+          <p>Thanks for your interest in our Website at <a class="inl" href="https://www.doventures.vc" target="_blank" rel="noopener">www.doventures.vc</a>. Your use of this Website, including the content, materials and information available on or through this Website (together, the &ldquo;Materials&rdquo;), is governed by these Terms of Use (these &ldquo;Terms&rdquo;). By using this Website, you acknowledge that you have read and agree to these Terms.</p>
+        </section>
+
+        <section class="legal-sec reveal" id="materials">
+          <span class="snum">02 &middot; Materials</span>
+          <h2>Materials</h2>
+          <div class="legal-callout">
+            <span class="ck">Read this</span>
+            <p>ALL MATERIALS ARE PROVIDED &ldquo;AS IS,&rdquo; MAY NOT BE RELIED UPON FOR ANY PURPOSE, AND ARE NOT SUBJECT TO EXPRESS OR IMPLIED WARRANTIES OF ANY KIND.</p>
+          </div>
+          <p>In particular, we make no representations or warranties with regard to the Materials&rsquo; accuracy, completeness, non-infringement or fitness for a particular purpose. You should be aware that a significant portion of the Materials include or consist of information that has been provided by third parties and has not been validated or verified by us.</p>
+          <p>In connection with our investment activities, we often become subject to a variety of confidentiality obligations to funds, investors, portfolio companies and other third parties. Any statements we make may be affected by those confidentiality obligations, with the result that we may be prohibited from making full disclosures. Without limitation on the effect of other warnings and disclaimers set forth in these Terms, you should interpret any statements we make (on this Website or otherwise) in that context.</p>
+          <p>Please ensure that your own computer security is comprehensive and up to date. We accept no responsibility for viruses, malware or other malicious or damaging software contained in the Materials or otherwise.</p>
+        </section>
+
+        <section class="legal-sec reveal" id="third-party-sites">
+          <span class="snum">03 &middot; Third-Party Sites</span>
+          <h2>Third-Party Sites</h2>
+          <p>We accept no responsibility for third-party sites available through this Website, via hyperlink or otherwise. You are encouraged to review the terms of use applicable to those sites. Any access to, or use of, a third-party site is solely at your own risk.</p>
+        </section>
+
+        <section class="legal-sec reveal" id="no-offer">
+          <span class="snum">04 &middot; No Offer, Solicitation or Advice</span>
+          <h2>No Offer, Solicitation or Advice</h2>
+          <p>Nothing on this Website is intended to constitute (i) an offer, or solicitation of an offer, to purchase or sell any security, other asset or service, (ii) investment advice or an offer to provide such advice, or (iii) a basis for making any investment decision. Except as expressly stated by a Do Ventures entity in writing, neither this Website nor any of the Materials make any effort to present a comprehensive or balanced description of Do Ventures or its investment activities.</p>
+          <p>Any portfolio company described on this Website may not be representative of all investments made by a Do Ventures fund and is intended to be illustrative of the types of investments that may be made by such Do Ventures fund.</p>
+        </section>
+
+        <section class="legal-sec reveal" id="who-we-are">
+          <span class="snum">05 &middot; Who We Are</span>
+          <h2>Who We Are</h2>
+          <p>This Website is maintained and operated by Do Ventures. In accordance with industry custom, this Website occasionally uses terminology that may be interpreted to suggest that our firm is actually a single entity. However, there is no such single entity and all of the entities that comprise our firm have their own separate legal existence.</p>
+        </section>
+
+        <section class="legal-sec reveal" id="restrictions">
+          <span class="snum">06 &middot; Restrictions on Use; No License</span>
+          <h2>Restrictions on Use; No License</h2>
+          <p>We reserve all rights with respect to the design and content of this Website. In particular, you must not misappropriate the design or content of this Website and you must not alter or deface such design or content in any way. Nothing on this Website grants any license with respect to such design or content, except that you may download and use Materials solely for your own personal information.</p>
+        </section>
+
+        <section class="legal-sec reveal" id="submitting">
+          <span class="snum">07 &middot; Submitting a Business Plan</span>
+          <h2>Submitting a Business Plan or Other Confidential Information</h2>
+          <p>Due to the large number of business plan ideas and related materials that we review, and the similarity of many such plans and materials, we cannot accept responsibility for protecting against misuse or disclosure any confidential or proprietary information or other materials in the absence of our express written agreement to do so. Any plans, information and other materials you submit in connection with this Website may be used or disclosed by us for any purpose and in any manner, as we determine in our sole discretion. Please consider this carefully before sending us any information or other materials that you deem confidential or proprietary.</p>
+        </section>
+
+        <section class="legal-sec reveal" id="liability">
+          <span class="snum">08 &middot; Limitation of Liability</span>
+          <h2>Limitation of Liability</h2>
+          <div class="legal-callout">
+            <span class="ck">Read this</span>
+            <p>Except as specifically agreed by a Do Ventures entity in writing, NO Do Ventures INDIVIDUAL OR ENTITY SHALL HAVE ANY LIABILITY BASED UPON YOUR USE OF, OR RELIANCE UPON, THIS WEBSITE OR THE MATERIALS.</p>
+          </div>
+          <p>Some jurisdictions limit our ability to disclaim liability. With regard to those jurisdictions, our liability shall be limited to the greatest extent permitted by applicable law.</p>
+        </section>
+
+        <section class="legal-sec reveal" id="modification">
+          <span class="snum">09 &middot; Modification of these Terms</span>
+          <h2>Modification of these Terms</h2>
+          <p>We reserve the right to modify these Terms at any time. Please check these Terms periodically for changes. Your continued use of this Website after the posting of changes constitutes your binding acceptance of such changes.</p>
+        </section>
+
+        <div class="legal-foot-note">
+          <span>Effective&nbsp;Date: September&nbsp;8,&nbsp;2020</span>
+          <span>&copy;&nbsp;2020 Do Ventures. All Rights Reserved.</span>
+        </div>
+
+      </article>
+    </div>
+  </section>
+
+  <!-- FOOTER — echoes the home -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <div class="foot-logo"><img src="./assets/do-ventures-logo.svg" alt="Do Ventures" width="44" height="34"></div>
+          <p>Do Ventures is an early-stage venture capital firm in Ho Chi Minh City, backing Vietnam's most ambitious founders from seed to Series&nbsp;B &mdash; and author of the annual Vietnam Innovation &amp; Private Capital Report.</p>
+          <span class="bl">Grow by doing.</span>
+        </div>
+        <div class="foot-col">
+          <h4>Fund</h4>
+          <a href="https://doventures.vc" target="_blank" rel="noopener">doventures.vc</a>
+          <a href="mailto:contact@doventures.vc">contact@doventures.vc</a>
+          <a href="https://doventures.vc/en/insights/reports/vietnam-innovation-and-private-capital-report-2026" target="_blank" rel="noopener">2026 Report</a>
+          <a href="./index.html#submit">Submit your startup</a>
+        </div>
+        <div class="foot-col">
+          <h4>Follow</h4>
+          <a href="https://www.linkedin.com/company/67994779" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://facebook.com/doventures.vc" target="_blank" rel="noopener">Facebook</a>
+          <a href="./index.html#portfolio">Portfolio</a>
+          <a href="./legal.html">Legal</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span class="fb">&copy; 2026 Do Ventures &middot; Ho Chi Minh City, Vietnam</span>
+        <span class="fb"><span class="g">&#10022;</span> Grow by doing &mdash; l&agrave;m nhi&#7873;u h&#417;n &#273;&#7875; g&#7863;p may nhi&#7873;u h&#417;n.</span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<!-- GEO / LLM structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Terms of Use — Do Ventures",
+  "url": "https://doventures.vc/en/legal",
+  "description": "Terms of Use governing use of the Do Ventures website and its materials. Effective September 8, 2020.",
+  "isPartOf": { "@type": "WebSite", "name": "Do Ventures", "url": "https://doventures.vc" },
+  "publisher": { "@type": "Organization", "name": "Do Ventures", "url": "https://doventures.vc" }
+}
+</script>
+
+<script src="./assets/site.js"></script>
+<div class="sb-badge" style="position:fixed;top:16px;right:16px;z-index:999;font:600 0.68rem/1 -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border:1px solid currentColor;border-radius:4px;opacity:.55;pointer-events:none">Storyboard</div>
+
+<style>.ribbon,.sb-badge{display:none!important}
+.ang-disclaimer{position:relative;z-index:2147483647;display:block;background:#141210;color:#f5f0e8;font:500 13px/1.5 -apple-system,'Helvetica Neue',sans-serif;text-align:center;padding:12px 16px}
+.ang-disclaimer a{color:#f2b53a;text-decoration:underline}</style>
+<div class="ang-disclaimer">Unsolicited concept redesign by Angara &mdash; not affiliated with Do Ventures. See the official site &rarr; <a href="https://doventures.vc" target="_blank" rel="noopener noreferrer">doventures.vc</a></div>
+

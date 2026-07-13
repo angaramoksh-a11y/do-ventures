@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" type="image/svg+xml" href="./assets/do-ventures-logo-ink.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do Ventures &mdash; Grow by doing</title>
+<meta name="description" content="Do Ventures is Vietnam's leading early-stage venture fund, backing founders from day one. Grow by doing.">
+
+<script>
+/* Add the animation class before first paint so scroll-reveal never flashes,
+   and never hides content when motion is reduced. Content stays visible if JS
+   never runs at all (hidden states only apply under html.anim). */
+(function () {
+  try {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) document.documentElement.classList.add('anim');
+    /* ?qa=1 — headless-QA flag: instant anchor jumps (smooth scroll hangs in casted previews) */
+    if (/[?&]qa=1/.test(location.search)) document.documentElement.style.scrollBehavior = 'auto';
+  } catch (e) {}
+})();
+</script>
+
+<link rel="stylesheet" href="./assets/site.css">
+
+<div class="ribbon" aria-hidden="true"><span class="full">Storyboard &mdash; Do Ventures</span><span class="short">SB &middot; Do</span></div>
+
+<header class="header">
+  <nav aria-label="Primary">
+    <a class="brand" href="#top" aria-label="Do Ventures home">
+      <img src="./assets/do-ventures-logo-ink.svg" alt="Do Ventures" width="39" height="30">
+      <span class="tag">Fund&nbsp;I &middot; est.&nbsp;2020</span>
+    </a>
+    <div class="nav-links">
+      <!-- Register mirrors doventures.vc: About · Culture · Portfolio · Insights · Impact · Contact -->
+      <a href="#about">About</a>
+      <a href="#culture">Culture</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#news">Insights</a>
+      <a href="#impact">Impact</a>
+      <a class="nav-cta" href="#submit">Submit your startup</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO — the valley at dawn ================= -->
+  <section class="hero" id="hero">
+    <div class="hero-sky" aria-hidden="true"></div>
+
+    <!-- The scene: terraced fields, morning sun, seedlings sprouting on the
+         ridges. Layers drift gently with the cursor (parallax). -->
+    <svg class="hero-scene" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" id="scene">
+      <defs>
+        <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#F3E4B4" stop-opacity="0.85"/>
+          <stop offset="55%" stop-color="#F3E7C0" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#F3E7C0" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.5"/>
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+
+      <!-- sky layer: sun + birds + drifting seeds -->
+      <g class="hlayer" data-depth="5">
+        <circle cx="1128" cy="150" r="215" fill="url(#sunGlow)"/>
+        <circle cx="1128" cy="150" r="62" fill="#F0E0AE"/>
+        <path d="M952 118 q7 -8 14 0 q7 -8 14 0" fill="none" stroke="#8A9188" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+        <path d="M1012 84 q6 -7 12 0 q6 -7 12 0" fill="none" stroke="#8A9188" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+        <circle class="seedf" style="--fd:0s"   cx="360" cy="470" r="2.6" fill="#4B7A4B" opacity="0"/>
+        <circle class="seedf" style="--fd:2.2s" cx="640" cy="500" r="2.2" fill="#4B7A4B" opacity="0"/>
+        <circle class="seedf" style="--fd:4.4s" cx="980" cy="480" r="2.6" fill="#4B7A4B" opacity="0"/>
+        <circle class="seedf" style="--fd:6.1s" cx="1220" cy="440" r="2.2" fill="#4B7A4B" opacity="0"/>
+      </g>
+
+      <!-- farthest terrace -->
+      <g class="hlayer" data-depth="10">
+        <path d="M0 306 C 240 274, 430 296, 650 274 C 906 250, 1130 282, 1440 254 L1440 620 L0 620 Z" fill="var(--terrace-1)"/>
+        <path d="M0 336 C 240 306, 430 326, 650 306 C 906 282, 1130 312, 1440 286" fill="none" stroke="#D2DEBC" stroke-width="1.4"/>
+        <path d="M0 366 C 240 338, 430 356, 650 338 C 906 316, 1130 344, 1440 318" fill="none" stroke="#D2DEBC" stroke-width="1.4"/>
+        <ellipse cx="700" cy="360" rx="480" ry="26" fill="url(#mist)" opacity="0.8"/>
+      </g>
+
+      <!-- mid terrace -->
+      <g class="hlayer" data-depth="16">
+        <path d="M0 402 C 210 368, 470 392, 720 370 C 980 348, 1210 384, 1440 358 L1440 620 L0 620 Z" fill="var(--terrace-2)"/>
+        <path d="M0 434 C 210 402, 470 424, 720 404 C 980 382, 1210 416, 1440 390" fill="none" stroke="#C4D5A5" stroke-width="1.5"/>
+        <path d="M0 466 C 210 436, 470 456, 720 438 C 980 418, 1210 448, 1440 424" fill="none" stroke="#C4D5A5" stroke-width="1.5"/>
+        <g class="sprig" transform="translate(430 398) scale(0.72)"><g class="sgrow" style="--d:1.35s"><g class="sway" style="--sd:.8s">
+          <path d="M0 0 C 1.5 -9, -1.5 -15, 0 -24" fill="none" stroke="#4B7A4B" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M0 -14 C -6 -16, -10 -21, -10 -28 C -4 -25, -1 -20, 0 -14 Z" fill="#7ABA50"/>
+          <path d="M0 -18 C 6 -20, 10 -25, 10 -32 C 4 -29, 1 -24, 0 -18 Z" fill="#4B7A4B"/>
+        </g></g></g>
+        <g class="sprig" transform="translate(1160 388) scale(0.66)"><g class="sgrow" style="--d:1.6s"><g class="sway" style="--sd:1.7s">
+          <path d="M0 0 C 1.5 -9, -1.5 -15, 0 -24" fill="none" stroke="#4B7A4B" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M0 -14 C -6 -16, -10 -21, -10 -28 C -4 -25, -1 -20, 0 -14 Z" fill="#7ABA50"/>
+          <path d="M0 -18 C 6 -20, 10 -25, 10 -32 C 4 -29, 1 -24, 0 -18 Z" fill="#4B7A4B"/>
+        </g></g></g>
+      </g>
+
+      <!-- near terrace -->
+      <g class="hlayer" data-depth="24">
+        <path d="M0 486 C 260 452, 540 478, 800 456 C 1060 436, 1250 468, 1440 448 L1440 620 L0 620 Z" fill="var(--terrace-3)"/>
+        <path d="M0 518 C 260 486, 540 510, 800 490 C 1060 470, 1250 500, 1440 482" fill="none" stroke="#AFC88C" stroke-width="1.6"/>
+        <g class="sprig" transform="translate(255 470) scale(0.86)"><g class="sgrow" style="--d:.95s"><g class="sway" style="--sd:.3s">
+          <path d="M0 0 C 1.5 -9, -1.5 -15, 0 -24" fill="none" stroke="#4B7A4B" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M0 -14 C -6 -16, -10 -21, -10 -28 C -4 -25, -1 -20, 0 -14 Z" fill="#7ABA50"/>
+          <path d="M0 -18 C 6 -20, 10 -25, 10 -32 C 4 -29, 1 -24, 0 -18 Z" fill="#4B7A4B"/>
+        </g></g></g>
+        <g class="sprig" transform="translate(660 468) scale(0.8)"><g class="sgrow" style="--d:1.15s"><g class="sway" style="--sd:1.2s">
+          <path d="M0 0 C 1.5 -9, -1.5 -15, 0 -24" fill="none" stroke="#4B7A4B" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M0 -14 C -6 -16, -10 -21, -10 -28 C -4 -25, -1 -20, 0 -14 Z" fill="#7ABA50"/>
+          <path d="M0 -18 C 6 -20, 10 -25, 10 -32 C 4 -29, 1 -24, 0 -18 Z" fill="#4B7A4B"/>
+        </g></g></g>
+        <g class="sprig" transform="translate(1010 458) scale(0.9)"><g class="sgrow" style="--d:1.25s"><g class="sway" style="--sd:2.1s">
+          <path d="M0 0 C 1.5 -9, -1.5 -15, 0 -24" fill="none" stroke="#4B7A4B" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M0 -14 C -6 -16, -10 -21, -10 -28 C -4 -25, -1 -20, 0 -14 Z" fill="#7ABA50"/>
+          <path d="M0 -18 C 6 -20, 10 -25, 10 -32 C 4 -29, 1 -24, 0 -18 Z" fill="#4B7A4B"/>
+        </g></g></g>
+        <g class="sprig" transform="translate(1330 462) scale(0.7)"><g class="sgrow" style="--d:1.5s"><g class="sway" style="--sd:.6s">
+          <path d="M0 0 C 1.5 -9, -1.5 -15, 0 -24" fill="none" stroke="#4B7A4B" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M0 -14 C -6 -16, -10 -21, -10 -28 C -4 -25, -1 -20, 0 -14 Z" fill="#7ABA50"/>
+          <path d="M0 -18 C 6 -20, 10 -25, 10 -32 C 4 -29, 1 -24, 0 -18 Z" fill="#4B7A4B"/>
+        </g></g></g>
+      </g>
+
+      <!-- front terrace -->
+      <g class="hlayer" data-depth="34">
+        <path d="M0 566 C 300 536, 620 562, 900 544 C 1140 530, 1300 552, 1440 540 L1440 620 L0 620 Z" fill="var(--terrace-4)"/>
+        <path d="M0 592 C 300 564, 620 588, 900 572 C 1140 558, 1300 578, 1440 568" fill="none" stroke="#96B573" stroke-width="1.6"/>
+        <g class="sprig" transform="translate(150 552)"><g class="sgrow" style="--d:.55s"><g class="sway" style="--sd:0s">
+          <path d="M0 0 C 2 -11, -2 -19, 0 -30" fill="none" stroke="#4B7A4B" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M0 -18 C -7 -20, -12 -26, -12 -34 C -5 -31, -1 -25, 0 -18 Z" fill="#7ABA50"/>
+          <path d="M0 -23 C 7 -25, 12 -31, 12 -39 C 5 -36, 1 -30, 0 -23 Z" fill="#4B7A4B"/>
+        </g></g></g>
+        <g class="sprig" transform="translate(480 550)"><g class="sgrow" style="--d:.7s"><g class="sway" style="--sd:1.5s">
+          <path d="M0 0 C 2 -11, -2 -19, 0 -30" fill="none" stroke="#4B7A4B" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M0 -18 C -7 -20, -12 -26, -12 -34 C -5 -31, -1 -25, 0 -18 Z" fill="#7ABA50"/>
+          <path d="M0 -23 C 7 -25, 12 -31, 12 -39 C 5 -36, 1 -30, 0 -23 Z" fill="#4B7A4B"/>
+        </g></g></g>
+        <g class="sprig" transform="translate(840 540)"><g class="sgrow" style="--d:.85s"><g class="sway" style="--sd:2.6s">
+          <path d="M0 0 C 2 -11, -2 -19, 0 -30" fill="none" stroke="#4B7A4B" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M0 -18 C -7 -20, -12 -26, -12 -34 C -5 -31, -1 -25, 0 -18 Z" fill="#7ABA50"/>
+          <path d="M0 -23 C 7 -25, 12 -31, 12 -39 C 5 -36, 1 -30, 0 -23 Z" fill="#4B7A4B"/>
+        </g></g></g>
+        <g class="sprig" transform="translate(1190 540) scale(0.94)"><g class="sgrow" style="--d:1.0s"><g class="sway" style="--sd:.9s">
+          <path d="M0 0 C 2 -11, -2 -19, 0 -30" fill="none" stroke="#4B7A4B" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M0 -18 C -7 -20, -12 -26, -12 -34 C -5 -31, -1 -25, 0 -18 Z" fill="#7ABA50"/>
+          <path d="M0 -23 C 7 -25, 12 -31, 12 -39 C 5 -36, 1 -30, 0 -23 Z" fill="#4B7A4B"/>
+        </g></g></g>
+      </g>
+    </svg>
+
+    <div class="wrap hero-copy">
+      <p class="hero-kicker hero-in">Early-stage venture &middot; Vietnam &amp; Southeast Asia</p>
+      <h1 class="hero-h1 hero-in">grow by <em>doing<span class="dotseed" aria-hidden="true"><svg viewBox="0 0 36 66"><circle cx="18" cy="58" r="7.5" fill="var(--green-deep)"/><path class="ds-stem" d="M18 52 C 16.5 42, 19.5 34, 18 22" fill="none" stroke="var(--green-deep)" stroke-width="3.4" stroke-linecap="round"/><path class="ds-leaf l1" d="M18 32 C 11 30, 6 24, 6 15 C 13 18, 17 25, 18 32 Z" fill="var(--green)"/><path class="ds-leaf l2" d="M18 26 C 25 24, 30 18, 30 9 C 23 12, 19 19, 18 26 Z" fill="var(--green)"/></svg><span class="vh">.</span></span></em></h1>
+      <p class="hero-sub hero-in">We back Vietnam's most ambitious founders from seed to Series&nbsp;B &mdash; operators who believe luck is grown, not found.</p>
+      <p class="hero-viet hero-in">&ldquo;L&agrave;m nhi&#7873;u h&#417;n &#273;&#7875; g&#7863;p may nhi&#7873;u h&#417;n.&rdquo; &mdash; do more, meet more luck.</p>
+      <div class="cta-row hero-in">
+        <a class="btn btn-primary" href="#submit">Submit your startup <span class="arrow">&rarr;</span></a>
+        <a class="btn btn-ghost" href="https://doventures.vc/en/insights/reports/vietnam-innovation-and-private-capital-report-2026" target="_blank" rel="noopener">Read the 2026 Report <span class="arrow">&#8599;</span></a>
+      </div>
+    </div>
+    <div class="hero-cue" aria-hidden="true">Scroll &mdash; everything here grows <span class="a">&darr;</span></div>
+  </section>
+
+  <!-- GEO extractable facts -->
+  <section class="facts-strip">
+    <div class="wrap">
+      <span class="k">In one line</span>
+      <p><b>Do Ventures</b> is a Vietnamese early-stage venture capital firm founded in 2020 by <b>Nguy&#7877;n M&#7841;nh D&#361;ng (&ldquo;Shark Dzung&rdquo;)</b> and <b>L&ecirc; Ho&agrave;ng Uy&ecirc;n Vy</b>. Its US$50M Fund&nbsp;I &mdash; backed by Naver, Sea, Vertex Holdings and Woowa Brothers &mdash; invests seed to Series&nbsp;B across 22+ companies, and it publishes the annual <b>Vietnam Innovation &amp; Private Capital Report</b>.</p>
+    </div>
+  </section>
+
+  <!-- ============ 01 PORTFOLIO LOGO WALL (promoted to section 2) ============ -->
+  <section id="portfolio" class="sec-pad rule">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span class="num">01</span> Portfolio <span class="line"></span></p>
+      <h2 class="sec-head reveal">The companies<br>doing it.</h2>
+      <p class="lede reveal">Nine of the 22+ companies in the portfolio &mdash; every logo is a live company. Click through.</p>
+
+      <!-- Each tile links to the company's verified site today; data-page hooks
+           reserve the custom per-company landing pages (built later). -->
+      <div class="wall stagger reveal">
+        <a class="wtile" href="https://metub.net/" target="_blank" rel="noopener" data-page-hook="/portfolio/metub">
+          <span class="wlogo"><img src="./assets/logos/do-portfolio-metub.png" alt="Metub" width="421" height="107"></span>
+          <span class="wmeta"><span class="ws">Creator network</span><span class="wv">Visit <span aria-hidden="true">&#8599;</span></span></span>
+        </a>
+        <a class="wtile tall" href="https://vuihoc.vn/" target="_blank" rel="noopener" data-page-hook="/portfolio/vuihoc">
+          <span class="wlogo"><img src="./assets/logos/do-portfolio-vuihoc.png" alt="VUIHOC" width="438" height="100"></span>
+          <span class="wmeta"><span class="ws">Edtech</span><span class="wv">Visit <span aria-hidden="true">&#8599;</span></span></span>
+        </a>
+        <a class="wtile tall" href="https://mfast.vn/" target="_blank" rel="noopener" data-page-hook="/portfolio/mfast">
+          <span class="wlogo"><img src="./assets/logos/do-portfolio-mfast.png" alt="MFast" width="442" height="377"></span>
+          <span class="wmeta"><span class="ws">Fintech</span><span class="wv">Visit <span aria-hidden="true">&#8599;</span></span></span>
+        </a>
+        <a class="wtile" href="https://www.palexy.com/" target="_blank" rel="noopener" data-page-hook="/portfolio/palexy">
+          <span class="wlogo"><img src="./assets/logos/do-portfolio-palexy.png" alt="Palexy" width="430" height="100"></span>
+          <span class="wmeta"><span class="ws">Retail AI</span><span class="wv">Visit <span aria-hidden="true">&#8599;</span></span></span>
+        </a>
+        <a class="wtile" href="https://bizzi.vn/" target="_blank" rel="noopener" data-page-hook="/portfolio/bizzi">
+          <span class="wlogo"><img src="./assets/logos/do-portfolio-bizzi.png" alt="Bizzi" width="205" height="66"></span>
+          <span class="wmeta"><span class="ws">Finance automation</span><span class="wv">Visit <span aria-hidden="true">&#8599;</span></span></span>
+        </a>
+        <a class="wtile" href="https://advance.ph/" target="_blank" rel="noopener" data-page-hook="/portfolio/advance">
+          <span class="wlogo"><img src="./assets/logos/do-portfolio-advance.png" alt="Advance" width="210" height="58"></span>
+          <span class="wmeta"><span class="ws">Filipino fintech</span><span class="wv">Visit <span aria-hidden="true">&#8599;</span></span></span>
+        </a>
+        <a class="wtile tall" href="https://azota.vn/" target="_blank" rel="noopener" data-page-hook="/portfolio/azota">
+          <span class="wlogo"><img src="./assets/logos/do-portfolio-azota.png" alt="Azota" width="260" height="230"></span>
+          <span class="wmeta"><span class="ws">Edtech</span><span class="wv">Visit <span aria-hidden="true">&#8599;</span></span></span>
+        </a>
+        <a class="wtile tall" href="https://www.coolmate.me/" target="_blank" rel="noopener" data-page-hook="/portfolio/coolmate">
+          <span class="wlogo"><img src="./assets/logos/do-portfolio-coolmate.png" alt="Coolmate" width="452" height="270"></span>
+          <span class="wmeta"><span class="ws">D2C apparel</span><span class="wv">Visit <span aria-hidden="true">&#8599;</span></span></span>
+        </a>
+        <a class="wtile" href="https://www.shopbase.com/" target="_blank" rel="noopener" data-page-hook="/portfolio/ocg">
+          <span class="wlogo"><img src="./assets/logos/do-portfolio-ocg.png" alt="OCG — OpenCommerce Group" width="300" height="48"></span>
+          <span class="wmeta"><span class="ws">E-commerce SaaS</span><span class="wv">Visit <span aria-hidden="true">&#8599;</span></span></span>
+        </a>
+      </div>
+      <p class="wall-note reveal"><b>9 of 22+ companies</b> &mdash; the full wall ships with the build.</p>
+    </div>
+  </section>
+
+  <!-- ============ 02 THE FUND — stats + BACKED BY (highlighted) ============ -->
+  <section id="about" class="sec-pad rule">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span class="num">02</span> The fund <span class="line"></span></p>
+      <h2 class="sec-head reveal">Operator capital for<br>Vietnam's next decade.</h2>
+      <p class="lede reveal">A focused early-stage fund writing conviction checks into the founders reshaping how 100&nbsp;million people shop, learn, bank and build.</p>
+
+      <div class="stats-grid stagger reveal">
+        <div class="stat"><div class="n tnum"><span class="u">US$</span><span data-count="50">50</span><span class="u">M</span></div><div class="l">Fund&nbsp;I &mdash; deployed across the portfolio.</div></div>
+        <div class="stat"><div class="n tnum"><span data-count="22">22</span><span class="u">+</span></div><div class="l">Portfolio companies, consumer to climate.</div></div>
+        <div class="stat"><div class="n">Seed&ndash;B</div><div class="l">First cheques through Series&nbsp;B.</div></div>
+        <div class="stat"><div class="n tnum"><span data-count="4">4</span></div><div class="l">Marquee institutional LPs anchoring the fund.</div></div>
+      </div>
+
+      <!-- BACKED BY — highlighted band, real LP logos, obviously clickable -->
+      <div class="backers reveal">
+        <div class="backers-head">
+          <span class="bt">Backed by the companies that <em>built Asia's internet.</em></span>
+          <span class="bk">Fund&nbsp;I LPs</span>
+        </div>
+        <div class="backer-grid stagger reveal">
+          <a class="backer" href="https://www.navercorp.com/" target="_blank" rel="noopener">
+            <span class="blogo"><img src="./assets/logos/backer-naver.svg" alt="Naver" width="521" height="100"></span>
+            <span class="bfoot"><span class="bn">Naver</span><span class="ba">Visit <span aria-hidden="true">&#8599;</span></span></span>
+          </a>
+          <a class="backer" href="https://www.sea.com/" target="_blank" rel="noopener">
+            <span class="blogo"><img class="stacked" src="./assets/logos/backer-sea.svg" alt="Sea" width="545" height="768"></span>
+            <span class="bfoot"><span class="bn">Sea &middot; Shopee / Garena</span><span class="ba">Visit <span aria-hidden="true">&#8599;</span></span></span>
+          </a>
+          <a class="backer" href="https://vertexholdings.com/" target="_blank" rel="noopener">
+            <span class="blogo"><img src="./assets/logos/backer-vertex-holdings.png" alt="Vertex Holdings" width="274" height="54"></span>
+            <span class="bfoot"><span class="bn">Vertex Holdings</span><span class="ba">Visit <span aria-hidden="true">&#8599;</span></span></span>
+          </a>
+          <a class="backer" href="https://www.woowahan.com/en" target="_blank" rel="noopener">
+            <span class="blogo"><img src="./assets/logos/backer-woowa-brothers.png" alt="Woowa Brothers" width="732" height="192"></span>
+            <span class="bfoot"><span class="bn">Woowa Brothers</span><span class="ba">Visit <span aria-hidden="true">&#8599;</span></span></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="f2-note reveal" id="impact">
+        <span class="mono">Fund&nbsp;II &middot; Impact</span>
+        <span>A <b>climate + gender-lens</b> mandate for Vietnam's energy transition. Australia's ADI committed <b>up to US$10M</b> &mdash; its first commitment under a Vietnam window, backing an established woman-led fund. <a href="https://doventures.vc/en/insights/news/adi-commits-up-to-us-10-million-to-support-vietnam-s-climate-innovation-ecosystem-through-do-ventures-fund-ii" target="_blank" rel="noopener">Read the announcement &#8599;</a></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 FOUNDERS + CULTURE ============ -->
+  <section id="founders" class="sec-pad rule">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span class="num">03</span> The founders <span class="line"></span></p>
+      <h2 class="sec-head reveal">An operator and a<br><em>household name.</em></h2>
+      <p class="lede reveal">Two of Vietnam's most recognisable early-stage investors, who left the top of their fields to build the fund they wished existed.</p>
+
+      <div class="founders">
+        <!-- Shark Dzung -->
+        <article class="founder reveal">
+          <div class="fphoto dz">
+            <!-- BUILD: client-supplied / licensed headshot to replace this public press photo -->
+            <img src="./assets/dzung.jpg" alt="Nguy&#7877;n M&#7841;nh D&#361;ng, co-founder and General Partner of Do Ventures" width="1000" height="666">
+            <div class="cap"><div class="nm">Nguy&#7877;n M&#7841;nh D&#361;ng</div><div class="rl">&ldquo;Shark Dzung&rdquo; &middot; Co-founder &amp; General Partner</div></div>
+          </div>
+          <div class="fbody">
+            <p>Spent roughly a decade leading <b>CyberAgent Ventures</b> across Vietnam and Thailand &mdash; an early backer of <b>Tiki</b>, <b>Foody</b> and a generation of the country's first internet companies &mdash; before becoming a household name as a judge on <b>Shark Tank Vietnam</b>.</p>
+            <p>He named the fund <b>&ldquo;Do&rdquo;</b> on a simple belief: everyone has ideas, but only by <em>doing</em> do you learn what actually works for users.</p>
+          </div>
+          <div class="fcred">
+            <div class="crow"><div class="k">Before</div><div class="v">Head of CyberAgent Ventures &mdash; Vietnam &amp; Thailand</div></div>
+            <div class="crow"><div class="k">Public</div><div class="v">Judge, Shark Tank Vietnam</div></div>
+            <div class="crow"><div class="k">At Do</div><div class="v">Co-founder &amp; General Partner, since 2020</div></div>
+          </div>
+        </article>
+
+        <!-- Uyen Vy -->
+        <article class="founder reveal">
+          <div class="fphoto vy">
+            <img src="./assets/uyen-vy.png" alt="L&ecirc; Ho&agrave;ng Uy&ecirc;n Vy, co-founder and General Partner of Do Ventures" width="366" height="620">
+            <div class="cap"><div class="nm">L&ecirc; Ho&agrave;ng Uy&ecirc;n Vy</div><div class="rl">Co-founder &amp; General Partner</div></div>
+          </div>
+          <div class="fbody">
+            <p>Former <b>CEO of Adayroi</b>, VinGroup's e-commerce arm, and a General Partner at <b>ESP Capital</b> &mdash; an operator who has both built and backed at scale. A <b>Forbes Vietnam 30 Under 30</b> honouree.</p>
+            <p>She leads Do Ventures as one of the region's foremost <b>women-led</b> funds &mdash; the reason ADI chose it to anchor a gender-lens mandate in Vietnam.</p>
+          </div>
+          <div class="fcred">
+            <div class="crow"><div class="k">Before</div><div class="v">CEO, Adayroi (VinGroup) &middot; GP, ESP Capital</div></div>
+            <div class="crow"><div class="k">Honours</div><div class="v">Forbes Vietnam 30 Under 30</div></div>
+            <div class="crow"><div class="k">At Do</div><div class="v">Co-founder &amp; General Partner, since 2020</div></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Culture — their real philosophy, anchoring the nav's Culture register -->
+      <div class="culture-band reveal" id="culture">
+        <span class="ck">Culture</span>
+        <div>
+          <blockquote>&ldquo;Failure is a remarkable opportunity to <em>learn.</em>&rdquo;</blockquote>
+          <p class="cb">We back daring founders &mdash; the people forming Vietnam's new consumer behaviours. Doing more creates more luck; every attempt, even the failed one, compounds. That is what &ldquo;grow by doing&rdquo; means in practice.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 GROWTH STORIES ============ -->
+  <section id="stories" class="sec-pad-sm rule">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span class="num">04</span> Growth stories <span class="line"></span></p>
+      <h2 class="sec-head reveal">Proof, not promises.</h2>
+
+      <div class="stories">
+        <a class="story reveal" href="https://www.coolmate.me/" target="_blank" rel="noopener">
+          <span class="story-top"><img src="./assets/logos/do-portfolio-coolmate.png" alt="Coolmate" width="452" height="270"><span class="stag">Series C &middot; Nov 2025</span></span>
+          <p>Homegrown D2C menswear that turned basics into a national brand &mdash; and closed a <b>Vertex Growth&ndash;led Series&nbsp;C</b> to fuel its next stage.</p>
+          <span class="sgo">coolmate.me <span aria-hidden="true">&#8599;</span></span>
+        </a>
+        <a class="story reveal" href="https://vuihoc.vn/" target="_blank" rel="noopener">
+          <span class="story-top"><img src="./assets/logos/do-portfolio-vuihoc.png" alt="VUIHOC" width="438" height="100"><span class="stag">Harvard case &middot; Feb 2026</span></span>
+          <p>K&ndash;12 online learning for Vietnam whose <b>AI-driven model became a Harvard case study</b> &mdash; Vietnamese edtech, taught at the world's leading business school.</p>
+          <span class="sgo">vuihoc.vn <span aria-hidden="true">&#8599;</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 THE REPORT — compact card ============ -->
+  <section id="report" class="sec-pad-sm rule">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span class="num">05</span> The report <span class="line"></span></p>
+      <h2 class="sec-head reveal">We wrote the book on<br><em>Vietnamese venture.</em></h2>
+      <p class="lede reveal">The annual benchmark the market, the media and the ministries cite. We don't just invest in the ecosystem &mdash; we measure it.</p>
+
+      <div class="report-card reveal">
+        <div class="rcov">
+          <img src="./assets/reports/vietnam-innovation-report-2026-web.jpg" alt="Cover of the Vietnam Innovation &amp; Private Capital Report 2026" width="1400" height="788" loading="lazy">
+        </div>
+        <div class="rbody">
+          <span class="rk">Annual &middot; 2026 edition</span>
+          <h3>Vietnam Innovation &amp; Private Capital Report</h3>
+          <span class="rs">Capital markets &middot; PE &amp; VC &middot; structural reform</span>
+          <div class="rstat-row tnum">
+            <span class="rst"><b><span class="u">US$</span>4.5B</b> private capital, 2025</span>
+            <span class="rst"><b><span class="u">US$</span>509M</b> VC &mdash; up 28%</span>
+            <span class="rst"><b>#1</b> VN-Index in ASEAN</span>
+          </div>
+          <div class="rgo">
+            <a class="btn btn-on-dark" href="https://doventures.vc/en/insights/reports/vietnam-innovation-and-private-capital-report-2026" target="_blank" rel="noopener">Read the 2026 Report <span class="arrow">&#8599;</span></a>
+            <span class="rnote">Free to read &mdash; hosted at doventures.vc.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 NEWS & EVENTS — thumbnail grid ============ -->
+  <section id="news" class="sec-pad rule">
+    <div class="wrap">
+      <div class="news-head reveal">
+        <div>
+          <p class="eyebrow" style="margin-bottom:20px;"><span class="num">06</span> News &amp; events <span class="line" style="min-width:60px;"></span></p>
+          <h2 class="sec-head">What's growing.</h2>
+        </div>
+        <a class="news-all" href="https://doventures.vc/en/insights" target="_blank" rel="noopener">All insights <span aria-hidden="true">&#8599;</span></a>
+      </div>
+
+      <div class="news-grid stagger reveal">
+        <a class="ncard" href="https://doventures.vc/en/insights/news/adi-commits-up-to-us-10-million-to-support-vietnam-s-climate-innovation-ecosystem-through-do-ventures-fund-ii" target="_blank" rel="noopener">
+          <span class="nthumb"><img src="./assets/news/adi-fund-ii-2026-05-web.jpg" alt="" width="1400" height="1025" loading="lazy"></span>
+          <span class="nbody">
+            <span class="nmeta"><span class="ntag">News</span><span>May 26, 2026</span></span>
+            <h3>ADI commits up to US$10 million to support Vietnam's climate innovation ecosystem through Do Ventures Fund II</h3>
+            <span class="ngo">Read <span aria-hidden="true">&#8599;</span></span>
+          </span>
+        </a>
+        <a class="ncard" href="https://doventures.vc/en/insights/news/vuihoc-s-ai-driven-learning-model-becomes-a-harvard-case-study" target="_blank" rel="noopener">
+          <span class="nthumb"><img src="./assets/news/vuihoc-harvard-2026-03.jpg" alt="" width="1732" height="1278" loading="lazy"></span>
+          <span class="nbody">
+            <span class="nmeta"><span class="ntag">News</span><span>Feb 26, 2026</span></span>
+            <h3>VUIHOC's AI-driven learning model becomes a Harvard case study</h3>
+            <span class="ngo">Read <span aria-hidden="true">&#8599;</span></span>
+          </span>
+        </a>
+        <a class="ncard" href="https://doventures.vc/en/insights/news/coolmate-secures-series-c-to-fuel-the-next-stage-of-growth-for-a-homegrown-brand" target="_blank" rel="noopener">
+          <span class="nthumb"><img src="./assets/news/coolmate-series-c-2026-01.jpg" alt="" width="1200" height="900" loading="lazy"></span>
+          <span class="nbody">
+            <span class="nmeta"><span class="ntag">News</span><span>Nov 5, 2025</span></span>
+            <h3>Coolmate secures Series C to fuel the next stage of growth for a homegrown brand</h3>
+            <span class="ngo">Read <span aria-hidden="true">&#8599;</span></span>
+          </span>
+        </a>
+      </div>
+
+      <div class="news-archive reveal">
+        <a class="arow" href="https://doventures.vc/en/insights/news/vietnam-innovation-forum-and-the-launch-of-vietnam-innovation-and-tech-investment-report-2024" target="_blank" rel="noopener">
+          <span class="ad">May 7, 2024</span>
+          <span class="at">Vietnam Innovation Forum and the launch of the Vietnam Innovation &amp; Tech Investment Report 2024</span>
+          <span class="aa">&#8599;</span>
+        </a>
+        <a class="arow" href="https://doventures.vc/en/insights/news/filipino-fintech-advance-continues-to-scale-up-with-regional-expansion-and-us-16m-in-new-funding" target="_blank" rel="noopener">
+          <span class="ad">Mar 31, 2023</span>
+          <span class="at">Filipino fintech Advance continues to scale up with regional expansion and US$16M in new funding</span>
+          <span class="aa">&#8599;</span>
+        </a>
+        <a class="arow" href="https://doventures.vc/en/insights/news/ex-foody-founders-startup-cooky-raised-4-5m-from-nextrans-and-do-ventures" target="_blank" rel="noopener">
+          <span class="ad">Nov 28, 2022</span>
+          <span class="at">Ex-Foody founders' startup Cooky raised $4.5M from Nextrans and Do Ventures</span>
+          <span class="aa">&#8599;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 07 HOW WE WORK — split steps ↔ growing plant ============ -->
+  <section id="process" class="steps-stage rule">
+    <div class="steps-pin">
+      <div class="wrap steps-head">
+        <p class="eyebrow"><span class="num">07</span> How we work <span class="line"></span></p>
+        <h2 class="sec-head">Six steps. <em>One seed.</em></h2>
+        <p class="lede">The same journey for every founder, from first email to building together &mdash; and as you move through it, the seed on the right becomes a plant. Grow by doing.</p>
+      </div>
+      <div class="steps-body">
+        <div class="steps-left">
+          <!-- the vine — fills bottom→top as you progress -->
+          <div class="vine" aria-hidden="true">
+            <div class="vine-fill" id="vfill"></div>
+            <svg class="vtip" id="vtip" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 18 C 8 12, 2 10, 1 2 C 8 4, 10 10, 8 18 Z" fill="var(--green)"/><path d="M8 18 C 8 13, 14 11, 15 4 C 9 6, 7 12, 8 18 Z" fill="var(--green-deep)"/></svg>
+            <span class="vnode" style="bottom: calc(100%/12*1);"></span>
+            <span class="vnode" style="bottom: calc(100%/12*3);"></span>
+            <span class="vnode" style="bottom: calc(100%/12*5);"></span>
+            <span class="vnode" style="bottom: calc(100%/12*7);"></span>
+            <span class="vnode" style="bottom: calc(100%/12*9);"></span>
+            <span class="vnode" style="bottom: calc(100%/12*11);"></span>
+          </div>
+
+          <div class="steps-viewport" id="sview">
+            <ol class="steps-track" id="strack" style="list-style:none;margin:0;padding-left:0;">
+              <li class="scard">
+                <span class="snum"><span class="sn">01</span><span class="swho">You</span></span>
+                <h3>Reach out</h3>
+                <p>Send your deck to <a href="mailto:contact@doventures.vc">contact@doventures.vc</a> or through the form below. No warm intro required &mdash; every submission is read.</p>
+              </li>
+              <li class="scard">
+                <span class="snum"><span class="sn">02</span><span class="swho">Us</span></span>
+                <h3>First review</h3>
+                <p>We screen for stage, sector and founder&ndash;market fit &mdash; against what our own market data says about where Vietnam is heading.</p>
+              </li>
+              <li class="scard">
+                <span class="snum"><span class="sn">03</span><span class="swho">You + us</span></span>
+                <h3>Partner conversations</h3>
+                <p>You meet the operators, not associates &mdash; digging into product, users and unit economics, the way we once ran our own companies.</p>
+              </li>
+              <li class="scard">
+                <span class="snum"><span class="sn">04</span><span class="swho">Us</span></span>
+                <h3>Due diligence</h3>
+                <p>A streamlined checklist shared upfront, so you always know exactly what's left &mdash; no surprise homework, no moving goalposts.</p>
+              </li>
+              <li class="scard">
+                <span class="snum"><span class="sn">05</span><span class="swho">Together</span></span>
+                <h3>Term sheet &amp; investment</h3>
+                <p>A conviction cheque, seed to Series&nbsp;B, on terms without the runaround &mdash; then the wire, and the real work begins.</p>
+              </li>
+              <li class="scard">
+                <span class="snum"><span class="sn">06</span><span class="swho">Together</span></span>
+                <h3>Grow by doing</h3>
+                <p>Hands-on help with hiring, growth and the next round &mdash; plus the full weight of the Innovation Report's data behind your decisions.</p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="steps-meter" aria-hidden="true">
+            <span>Step <b id="stepNow">1</b>&nbsp;/&nbsp;6</span>
+            <span class="mline"><span class="mfill" id="mfill"></span></span>
+            <span>Scroll to advance</span>
+          </div>
+        </div>
+
+        <div class="steps-right">
+          <div class="pot-panel">
+            <span class="pp-k">Your company</span>
+            <!-- The plant. Ships full-grown (no-JS / reduced motion = complete);
+                 JS scrubs it back to a seed and grows it with the journey. -->
+            <svg id="plant" viewBox="0 0 200 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+              <!-- pot -->
+              <path d="M70 252 L130 252 L122 294 L78 294 Z" fill="var(--sand)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="63" y="240" width="74" height="14" rx="4" fill="var(--cream)" stroke="var(--ink)" stroke-width="2"/>
+              <ellipse cx="100" cy="240" rx="28" ry="4.5" fill="#3E3428"/>
+              <!-- the seed (visible before anything grows) -->
+              <ellipse cx="100" cy="236" rx="5" ry="6" fill="var(--green-deep)"/>
+              <!-- stem + branches (drawn in with progress) -->
+              <path class="pgrow" data-from="-0.05" data-to="0.55" d="M100 240 C 94 208, 108 186, 100 156 C 93 130, 107 108, 100 78 C 96 58, 102 44, 100 26"
+                fill="none" stroke="var(--green-deep)" stroke-width="3.2" stroke-linecap="round"/>
+              <path class="pgrow" data-from="0.20" data-to="0.36" d="M100 176 C 86 168, 72 154, 63 134"
+                fill="none" stroke="var(--green-deep)" stroke-width="2.3" stroke-linecap="round"/>
+              <path class="pgrow" data-from="0.40" data-to="0.56" d="M100 128 C 114 120, 128 106, 136 84"
+                fill="none" stroke="var(--green-deep)" stroke-width="2.3" stroke-linecap="round"/>
+              <path class="pgrow" data-from="0.58" data-to="0.72" d="M100 74 C 90 68, 81 58, 75 44"
+                fill="none" stroke="var(--green-deep)" stroke-width="2" stroke-linecap="round"/>
+              <!-- leaves (scale in at thresholds) -->
+              <g class="pleaf" data-at="0.05" data-t="translate(97 216) rotate(-48)" transform="translate(97 216) rotate(-48)"><path d="M0 0 C -8 -7, -9 -20, 0 -30 C 9 -20, 8 -7, 0 0 Z" fill="var(--green)"/></g>
+              <g class="pleaf" data-at="0.10" data-t="translate(103 206) rotate(44)" transform="translate(103 206) rotate(44)"><path d="M0 0 C -8 -7, -9 -20, 0 -30 C 9 -20, 8 -7, 0 0 Z" fill="var(--green-deep)"/></g>
+              <g class="pleaf" data-at="0.19" data-t="translate(101 156) rotate(38)" transform="translate(101 156) rotate(38)"><path d="M0 0 C -8 -7, -9 -20, 0 -30 C 9 -20, 8 -7, 0 0 Z" fill="var(--green)"/></g>
+              <g class="pleaf" data-at="0.27" data-t="translate(78 158) rotate(-62)" transform="translate(78 158) rotate(-62)"><path d="M0 0 C -7 -6, -8 -17, 0 -26 C 8 -17, 7 -6, 0 0 Z" fill="var(--green)"/></g>
+              <g class="pleaf" data-at="0.34" data-t="translate(63 134) rotate(-34)" transform="translate(63 134) rotate(-34)"><path d="M0 0 C -8 -7, -9 -20, 0 -30 C 9 -20, 8 -7, 0 0 Z" fill="var(--green)"/></g>
+              <g class="pleaf" data-at="0.41" data-t="translate(99 116) rotate(-40)" transform="translate(99 116) rotate(-40)"><path d="M0 0 C -8 -7, -9 -20, 0 -30 C 9 -20, 8 -7, 0 0 Z" fill="var(--green-deep)"/></g>
+              <g class="pleaf" data-at="0.47" data-t="translate(118 112) rotate(64)" transform="translate(118 112) rotate(64)"><path d="M0 0 C -7 -6, -8 -17, 0 -26 C 8 -17, 7 -6, 0 0 Z" fill="var(--green)"/></g>
+              <g class="pleaf" data-at="0.54" data-t="translate(136 84) rotate(36)" transform="translate(136 84) rotate(36)"><path d="M0 0 C -8 -7, -9 -20, 0 -30 C 9 -20, 8 -7, 0 0 Z" fill="var(--green)"/></g>
+              <g class="pleaf" data-at="0.63" data-t="translate(89 62) rotate(-58)" transform="translate(89 62) rotate(-58)"><path d="M0 0 C -7 -6, -8 -17, 0 -26 C 8 -17, 7 -6, 0 0 Z" fill="var(--green)"/></g>
+              <g class="pleaf" data-at="0.70" data-t="translate(75 44) rotate(-32)" transform="translate(75 44) rotate(-32)"><path d="M0 0 C -8 -7, -9 -20, 0 -30 C 9 -20, 8 -7, 0 0 Z" fill="var(--green)"/></g>
+              <g class="pleaf" data-at="0.80" data-t="translate(100 26) rotate(0)" transform="translate(100 26) rotate(0)"><path d="M0 0 C -8 -7, -9 -20, 0 -30 C 9 -20, 8 -7, 0 0 Z" fill="var(--green)"/></g>
+              <!-- bloom at the very top — step six, funded -->
+              <g class="pleaf pbloom" data-at="0.92" data-t="translate(100 18)" transform="translate(100 18)">
+                <circle cx="-7" cy="-2" r="4.5" fill="var(--green)"/>
+                <circle cx="7" cy="-2" r="4.5" fill="var(--green)"/>
+                <circle cx="0" cy="-9" r="4.5" fill="var(--green)"/>
+                <circle cx="0" cy="-2" r="3" fill="var(--green-deep)"/>
+                <circle cx="0" cy="-2" r="1.4" fill="var(--white)"/>
+              </g>
+            </svg>
+            <span class="stage-label" id="stageLabel">a seed, planted</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 08 SUBMIT / CONTACT ============ -->
+  <section id="submit" class="sec-pad rule">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span class="num">08</span> Submit <span class="line"></span></p>
+      <div class="contact-wrap">
+        <div class="reveal">
+          <h2 class="contact-h">Building something<br>daring in Vietnam?</h2>
+          <p class="contact-p">Seed to Series&nbsp;B. Consumer, fintech, education, retail&nbsp;AI, climate. Send the deck &mdash; a partner reads it.</p>
+          <div class="contact-meta">
+            <a href="mailto:contact@doventures.vc">contact@doventures.vc</a>
+            <span>23.01, 9&ndash;11 T&ocirc;n &#272;&#7913;c Th&#7855;ng, District&nbsp;1, Ho Chi Minh City</span>
+          </div>
+        </div>
+        <form class="cform reveal" id="cform">
+          <label class="flabel" for="cemail">Pitch Do Ventures</label>
+          <div class="cinput-row">
+            <input class="cinput" id="cstartup" type="text" placeholder="Startup name" autocomplete="organization" />
+            <input class="cinput" id="cemail" type="email" placeholder="you@startup.com" required autocomplete="email" />
+            <button class="csubmit" type="submit">Send &rarr;</button>
+          </div>
+          <p class="cnote" id="cnote">We read every submission. No warm intro required.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <div class="foot-logo"><img src="./assets/do-ventures-logo.svg" alt="Do Ventures" width="44" height="34"></div>
+          <p>Do Ventures is an early-stage venture capital firm in Ho Chi Minh City, backing Vietnam's most ambitious founders from seed to Series&nbsp;B &mdash; and author of the annual Vietnam Innovation &amp; Private Capital Report.</p>
+          <span class="bl">Grow by doing.</span>
+        </div>
+        <div class="foot-col">
+          <h4>Fund</h4>
+          <a href="https://doventures.vc" target="_blank" rel="noopener">doventures.vc</a>
+          <a href="mailto:contact@doventures.vc">contact@doventures.vc</a>
+          <a href="https://doventures.vc/en/insights/reports/vietnam-innovation-and-private-capital-report-2026" target="_blank" rel="noopener">2026 Report</a>
+          <a href="#submit">Submit your startup</a>
+        </div>
+        <div class="foot-col">
+          <h4>Follow</h4>
+          <a href="https://www.linkedin.com/company/67994779" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://facebook.com/doventures.vc" target="_blank" rel="noopener">Facebook</a>
+          <a href="#portfolio">Portfolio</a>
+          <span style="display:block;color:rgba(255,255,255,0.5);font-size:var(--small);padding-top:8px;font-family:var(--mono);letter-spacing:0.04em;">TikTok &middot; @dotoearn</span>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span class="fb">&copy; 2026 Do Ventures &middot; Ho Chi Minh City, Vietnam</span>
+        <span class="fb"><span class="g">&#10022;</span> Grow by doing &mdash; l&agrave;m nhi&#7873;u h&#417;n &#273;&#7875; g&#7863;p may nhi&#7873;u h&#417;n.</span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<!-- GEO / LLM structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Do Ventures",
+  "url": "https://doventures.vc",
+  "foundingDate": "2020",
+  "description": "Do Ventures is a Vietnamese early-stage venture capital firm founded in 2020, investing seed to Series B across Vietnam and Southeast Asia. Its US$50M Fund I is backed by Naver, Sea, Vertex Holdings and Woowa Brothers. It publishes the annual Vietnam Innovation & Private Capital Report.",
+  "address": {"@type": "PostalAddress", "streetAddress": "23.01, 9-11 Ton Duc Thang, District 1", "addressLocality": "Ho Chi Minh City", "addressCountry": "VN"},
+  "email": "contact@doventures.vc",
+  "founder": [
+    {"@type": "Person", "name": "Nguyen Manh Dung", "alternateName": "Shark Dzung", "jobTitle": "Co-founder & General Partner"},
+    {"@type": "Person", "name": "Le Hoang Uyen Vy", "jobTitle": "Co-founder & General Partner"}
+  ],
+  "sameAs": ["https://www.linkedin.com/company/67994779", "https://facebook.com/doventures.vc"]
+}
+</script>
+
+<script src="./assets/site.js"></script>
+<div class="sb-badge" style="position:fixed;top:16px;right:16px;z-index:999;font:600 0.68rem/1 -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border:1px solid currentColor;border-radius:4px;opacity:.55;pointer-events:none">Storyboard</div>
+
+<style>.ribbon,.sb-badge{display:none!important}
+.ang-disclaimer{position:relative;z-index:2147483647;display:block;background:#141210;color:#f5f0e8;font:500 13px/1.5 -apple-system,'Helvetica Neue',sans-serif;text-align:center;padding:12px 16px}
+.ang-disclaimer a{color:#f2b53a;text-decoration:underline}</style>
+<div class="ang-disclaimer">Unsolicited concept redesign by Angara &mdash; not affiliated with Do Ventures. See the official site &rarr; <a href="https://doventures.vc" target="_blank" rel="noopener noreferrer">doventures.vc</a></div>
+

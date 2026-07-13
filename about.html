@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" type="image/svg+xml" href="./assets/do-ventures-logo-ink.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About &mdash; Do Ventures</title>
+<meta name="description" content="Do Ventures is a venture capital firm that focuses on making investments in high-impact companies in Vietnam and Southeast Asia. Grow by doing.">
+
+<script>
+/* Add the animation class before first paint so scroll-reveal never flashes,
+   and never hides content when motion is reduced. Content stays visible if JS
+   never runs at all (hidden states only apply under html.anim). */
+(function () {
+  try {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) document.documentElement.classList.add('anim');
+    /* ?qa=1 — headless-QA flag: instant anchor jumps (smooth scroll hangs in casted previews) */
+    if (/[?&]qa=1/.test(location.search)) document.documentElement.style.scrollBehavior = 'auto';
+  } catch (e) {}
+})();
+</script>
+
+<link rel="stylesheet" href="./assets/site.css">
+
+<!-- About-page layout primitives — composed ENTIRELY from the shared :root tokens
+     (site.css). No new colours, fonts or type-sizes; card visuals mirror the
+     shared .story / .stat language exactly, so this page reads as kin of home. -->
+<style>
+  .about-hero { position: relative; overflow: hidden; padding-block: clamp(52px, 9vh, 116px) clamp(38px, 6vh, 78px); }
+  .about-hero .wrap { position: relative; z-index: 2; }
+  .about-hero .hero-h1 { margin: 4px 0 0; }
+  .about-hero .hero-sub { max-width: 56ch; margin-top: 22px; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.2vw, 26px); margin-top: 44px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 1.8vw, 22px); margin-top: 44px; }
+
+  /* card head with a number/label instead of a logo (mirrors .story-top) */
+  .chead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .chead h3 { font-family: var(--display); font-weight: 500; font-size: var(--h3); letter-spacing: -0.01em; color: var(--ink); line-height: 1.12; }
+  .idx { font-family: var(--mono); font-size: var(--h4); font-weight: 700; color: var(--green-deep); letter-spacing: 0.02em; }
+
+  /* sector / advantage tile (mirrors .stat + .story) */
+  .sector { background: var(--white); border: 1px solid var(--sand); border-radius: var(--radius); padding: 26px 24px 24px;
+    display: flex; flex-direction: column; gap: 12px; min-height: 168px; color: var(--ink);
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  .sector:hover { transform: translateY(-3px); border-color: var(--green); box-shadow: 0 14px 30px rgba(20,48,28,0.10); }
+  html.anim .stagger.in > .sector:hover, html.anim .stagger.in > .sector:focus-visible { transform: translateY(-3px); }
+  .sector .sicon { width: 30px; height: 30px; color: var(--green-deep); display: block; }
+  .sector .sname { font-family: var(--display); font-weight: 500; font-size: var(--h3); letter-spacing: -0.01em; color: var(--ink); line-height: 1.06; }
+  .sector p { margin: 0; color: var(--ink-muted); font-size: var(--h6); line-height: 1.5; }
+  .sector .snum { font-family: var(--mono); font-size: var(--eyebrow); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim); }
+
+  /* nav active state */
+  .nav-links a[aria-current="page"] { color: var(--ink); }
+
+  @media (max-width: 980px) { .grid3 { grid-template-columns: 1fr 1fr; } .grid4 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .grid3 { grid-template-columns: 1fr; } .grid4 { grid-template-columns: 1fr; } }
+</style>
+
+<div class="ribbon" aria-hidden="true"><span class="full">Storyboard &mdash; Do Ventures &middot; About</span><span class="short">SB &middot; Do</span></div>
+
+<header class="header">
+  <nav aria-label="Primary">
+    <a class="brand" href="./index.html" aria-label="Do Ventures home">
+      <img src="./assets/do-ventures-logo-ink.svg" alt="Do Ventures" width="39" height="30">
+      <span class="tag">Fund&nbsp;I &middot; est.&nbsp;2020</span>
+    </a>
+    <div class="nav-links">
+      <a href="./about.html" aria-current="page">About</a>
+      <a href="./index.html#culture">Culture</a>
+      <a href="./index.html#portfolio">Portfolio</a>
+      <a href="./index.html#news">Insights</a>
+      <a href="./index.html#impact">Impact</a>
+      <a class="nav-cta" href="./index.html#submit">Submit your startup</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ================= ABOUT HERO ================= -->
+  <section class="about-hero" id="hero">
+    <div class="hero-sky" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="hero-kicker hero-in" style="display:flex">About Do Ventures &middot; Vietnam &amp; Southeast Asia</p>
+      <h1 class="hero-h1 hero-in">We back the ones<br>who <em>do.</em></h1>
+      <p class="hero-sub hero-in">Do Ventures is a venture capital firm that focuses on making investments in high-impact companies in Vietnam and Southeast Asia.</p>
+      <div class="cta-row hero-in">
+        <a class="btn btn-primary" href="./index.html#submit">Submit your startup <span class="arrow">&rarr;</span></a>
+        <a class="btn btn-ghost" href="./index.html#portfolio">See the portfolio <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GEO extractable facts -->
+  <section class="facts-strip">
+    <div class="wrap">
+      <span class="k">In one line</span>
+      <p><b>Do Ventures</b> is a Vietnamese early-stage venture capital firm founded in <b>2020</b> by <b>Nguy&#7877;n M&#7841;nh D&#361;ng (&ldquo;Shark Dzung&rdquo;)</b> and <b>L&ecirc; Ho&agrave;ng Uy&ecirc;n Vy</b>, headquartered in <b>Ho Chi Minh City</b>. Its US$50M Fund&nbsp;I &mdash; backed by Naver, Sea, Vertex Holdings and Woowa Brothers &mdash; invests seed to Series&nbsp;B across 22+ high-impact companies, and it publishes the annual <b>Vietnam Innovation &amp; Private Capital Report</b>.</p>
+    </div>
+  </section>
+
+  <!-- ============ 01 THE DO PHILOSOPHY — GROW BY DOING ============ -->
+  <section id="philosophy" class="sec-pad rule">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span class="num">01</span> The Do philosophy <span class="line"></span></p>
+      <h2 class="sec-head reveal">Grow by <em>doing.</em></h2>
+      <p class="lede reveal">We believe entrepreneurs who are willing to do more make more of the right decisions. So we look for daring founders, and we help them grow into pioneers.</p>
+
+      <div class="culture-band reveal" style="margin-top:clamp(30px,4vw,48px)">
+        <span class="ck">Belief</span>
+        <div>
+          <blockquote>&ldquo;Failure is a remarkable opportunity to <em>learn.</em>&rdquo;</blockquote>
+          <p class="cb">Ideas are cheap; only by doing do you discover what actually works for users. Every attempt &mdash; even the failed one &mdash; compounds into judgement. That conviction is why we back active operators, and why we named the fund &ldquo;Do.&rdquo;</p>
+        </div>
+      </div>
+
+      <div class="grid3 stagger reveal">
+        <article class="story">
+          <span class="chead"><h3>Do more, decide&nbsp;better</h3><span class="idx">&#9679;</span></span>
+          <p>Entrepreneurs who <b>do more and work harder</b> raise their odds of encountering luck &mdash; and make more of the right calls along the way.</p>
+        </article>
+        <article class="story">
+          <span class="chead"><h3>Fail, then&nbsp;learn</h3><span class="idx">&#9679;</span></span>
+          <p>We treat failure as a <b>remarkable opportunity to learn</b>. The lessons of a hard attempt are worth more than the comfort of never trying.</p>
+        </article>
+        <article class="story">
+          <span class="chead"><h3>Become a&nbsp;pioneer</h3><span class="idx">&#9679;</span></span>
+          <p>We seek out <b>daring founders</b> and nurture them into pioneers &mdash; the people forming Vietnam&rsquo;s new consumer behaviours.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 UNIQUE APPROACH — 3 methods ============ -->
+  <section id="approach" class="sec-pad rule">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span class="num">02</span> A unique approach <span class="line"></span></p>
+      <h2 class="sec-head reveal">More than a cheque &mdash;<br>we build <em>alongside you.</em></h2>
+      <p class="lede reveal">Three ways we work with founders that go well beyond writing the wire.</p>
+
+      <div class="grid3 stagger reveal">
+        <article class="story">
+          <span class="chead"><h3>Comprehensive investment</h3><span class="idx">01</span></span>
+          <p>We back companies at <b>every growth stage</b>, pairing financial resources with strategic expertise and tailored support &mdash; capital and partnership, not just capital.</p>
+        </article>
+        <article class="story">
+          <span class="chead"><h3>Venture building</h3><span class="idx">02</span></span>
+          <p>We proactively <b>co-build new businesses</b> with talented founders to address pressing market needs &mdash; rolling up our sleeves from day zero.</p>
+        </article>
+        <article class="story">
+          <span class="chead"><h3>Data-driven support</h3><span class="idx">03</span></span>
+          <p>Hands-on operations help across <b>strategy, product, supply chain, org design, sales, talent and expansion</b> &mdash; informed by our own market data.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 INVESTMENT THESIS — 3 criteria ============ -->
+  <section id="thesis" class="sec-pad rule">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span class="num">03</span> Investment thesis <span class="line"></span></p>
+      <h2 class="sec-head reveal">Where we look for<br><em>outsized impact.</em></h2>
+      <p class="lede reveal">Three convictions guide every conviction cheque we write.</p>
+
+      <div class="grid3 stagger reveal">
+        <article class="story">
+          <span class="chead"><h3>Unlocking growth in emerging markets</h3><span class="idx">01</span></span>
+          <p>Companies riding <b>Vietnam&rsquo;s rising consumer power</b>, rapid urbanization and evolving lifestyles as 100&nbsp;million people change how they shop, learn and live.</p>
+          <span class="story-top" style="border:none;padding:0;margin-top:auto"><span class="stag">Consumer power</span></span>
+        </article>
+        <article class="story">
+          <span class="chead"><h3>Empowering SMEs in the digital economy</h3><span class="idx">02</span></span>
+          <p>Tools that help <b>small and medium businesses</b> navigate &mdash; and thrive in &mdash; the digital age, the backbone of the region&rsquo;s real economy.</p>
+          <span class="story-top" style="border:none;padding:0;margin-top:auto"><span class="stag">Digitalization</span></span>
+        </article>
+        <article class="story">
+          <span class="chead"><h3>Advancing sustainability &amp; diversity</h3><span class="idx">03</span></span>
+          <p>Businesses prioritising <b>environmental responsibility, climate solutions and inclusive leadership</b> &mdash; the mandate anchoring Fund&nbsp;II.</p>
+          <span class="story-top" style="border:none;padding:0;margin-top:auto"><span class="stag">Climate &amp; ESG</span></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 STRATEGY — four sectors ============ -->
+  <section id="strategy" class="sec-pad rule">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span class="num">04</span> Strategy <span class="line"></span></p>
+      <h2 class="sec-head reveal">Four sectors we&rsquo;re<br><em>building into.</em></h2>
+      <p class="lede reveal">Focused conviction over spray-and-pray &mdash; the four spaces where Vietnam&rsquo;s next decade compounds.</p>
+
+      <div class="grid4 stagger reveal">
+        <div class="sector">
+          <svg class="sicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16l-1.2 11.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8L4 7Z"/><path d="M8.5 7V5.5a3.5 3.5 0 0 1 7 0V7"/></svg>
+          <span class="snum">01</span>
+          <span class="sname">Consumer</span>
+          <p>Brands and platforms reshaping how a young, mobile-first Vietnam shops, eats and lives.</p>
+        </div>
+        <div class="sector">
+          <svg class="sicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.6"/><path d="M8 21h8M12 17v4"/><path d="M7.5 12l2.4-2.4 2 2 3.1-3.1"/></svg>
+          <span class="snum">02</span>
+          <span class="sname">SME digitalization</span>
+          <p>Software that pulls the region&rsquo;s small and medium businesses into the digital economy.</p>
+        </div>
+        <div class="sector">
+          <svg class="sicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="8" height="8" rx="1.4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></svg>
+          <span class="snum">03</span>
+          <span class="sname">Artificial intelligence</span>
+          <p>Applied AI &mdash; retail, education, finance &mdash; turning Vietnamese data into working products.</p>
+        </div>
+        <div class="sector">
+          <svg class="sicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
+          <span class="snum">04</span>
+          <span class="sname">Climate &amp; sustainability</span>
+          <p>The energy transition and inclusive growth &mdash; the lens at the heart of Fund&nbsp;II.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 COMPETITIVE ADVANTAGES — 4 ============ -->
+  <section id="advantages" class="sec-pad-sm rule">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span class="num">05</span> Why founders choose Do <span class="line"></span></p>
+      <h2 class="sec-head reveal">Our competitive <em>advantages.</em></h2>
+
+      <div class="grid4 stagger reveal">
+        <div class="sector">
+          <span class="snum">01</span>
+          <span class="sname">Exceptional network</span>
+          <p>Direct access to Vietnam&rsquo;s most exceptional entrepreneurs, operators and leaders.</p>
+        </div>
+        <div class="sector">
+          <span class="snum">02</span>
+          <span class="sname">Best-in-class support</span>
+          <p>Hands-on operating help across the business &mdash; a partnership, not just a term sheet.</p>
+        </div>
+        <div class="sector">
+          <span class="snum">03</span>
+          <span class="sname">Government connections</span>
+          <p>An extensive government network that opens doors as portfolio companies scale.</p>
+        </div>
+        <div class="sector">
+          <span class="snum">04</span>
+          <span class="sname">Strong governance</span>
+          <p>Best-practice corporate governance &mdash; the standard our founders inherit from day one.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 THE FUND — stats + BACKED BY (highlighted) ============ -->
+  <section id="fund" class="sec-pad rule">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span class="num">06</span> The fund <span class="line"></span></p>
+      <h2 class="sec-head reveal">Operator capital for<br>Vietnam&rsquo;s next decade.</h2>
+      <p class="lede reveal">A focused early-stage fund writing conviction checks into the founders reshaping how 100&nbsp;million people shop, learn, bank and build.</p>
+
+      <div class="stats-grid stagger reveal">
+        <div class="stat"><div class="n tnum"><span class="u">US$</span><span data-count="50">50</span><span class="u">M</span></div><div class="l">Fund&nbsp;I &mdash; deployed across the portfolio.</div></div>
+        <div class="stat"><div class="n tnum"><span data-count="22">22</span><span class="u">+</span></div><div class="l">Portfolio companies, consumer to climate.</div></div>
+        <div class="stat"><div class="n">Seed&ndash;B</div><div class="l">First cheques through Series&nbsp;B.</div></div>
+        <div class="stat"><div class="n tnum"><span data-count="2020">2020</span></div><div class="l">Founded in Ho Chi Minh City, Vietnam.</div></div>
+      </div>
+
+      <!-- BACKED BY — highlighted band, real LP logos, obviously clickable -->
+      <div class="backers reveal">
+        <div class="backers-head">
+          <span class="bt">Backed by the companies that <em>built Asia&rsquo;s internet.</em></span>
+          <span class="bk">Fund&nbsp;I LPs</span>
+        </div>
+        <div class="backer-grid stagger reveal">
+          <a class="backer" href="https://www.navercorp.com/" target="_blank" rel="noopener">
+            <span class="blogo"><img src="./assets/logos/backer-naver.svg" alt="Naver" width="521" height="100"></span>
+            <span class="bfoot"><span class="bn">Naver</span><span class="ba">Visit <span aria-hidden="true">&#8599;</span></span></span>
+          </a>
+          <a class="backer" href="https://www.sea.com/" target="_blank" rel="noopener">
+            <span class="blogo"><img class="stacked" src="./assets/logos/backer-sea.svg" alt="Sea" width="545" height="768"></span>
+            <span class="bfoot"><span class="bn">Sea &middot; Shopee / Garena</span><span class="ba">Visit <span aria-hidden="true">&#8599;</span></span></span>
+          </a>
+          <a class="backer" href="https://vertexholdings.com/" target="_blank" rel="noopener">
+            <span class="blogo"><img src="./assets/logos/backer-vertex-holdings.png" alt="Vertex Holdings" width="274" height="54"></span>
+            <span class="bfoot"><span class="bn">Vertex Holdings</span><span class="ba">Visit <span aria-hidden="true">&#8599;</span></span></span>
+          </a>
+          <a class="backer" href="https://www.woowahan.com/en" target="_blank" rel="noopener">
+            <span class="blogo"><img src="./assets/logos/backer-woowa-brothers.png" alt="Woowa Brothers" width="732" height="192"></span>
+            <span class="bfoot"><span class="bn">Woowa Brothers</span><span class="ba">Visit <span aria-hidden="true">&#8599;</span></span></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="f2-note reveal" id="impact">
+        <span class="mono">Fund&nbsp;II &middot; Impact</span>
+        <span>A <b>climate + gender-lens</b> mandate for Vietnam&rsquo;s energy transition. Australia&rsquo;s ADI committed <b>up to US$10M</b> &mdash; its first commitment under a Vietnam window, backing an established woman-led fund. <a href="https://doventures.vc/en/insights/news/adi-commits-up-to-us-10-million-to-support-vietnam-s-climate-innovation-ecosystem-through-do-ventures-fund-ii" target="_blank" rel="noopener">Read the announcement &#8599;</a></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 07 THE FOUNDERS ============ -->
+  <section id="founders" class="sec-pad rule">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span class="num">07</span> The founders <span class="line"></span></p>
+      <h2 class="sec-head reveal">An operator and a<br><em>household name.</em></h2>
+      <p class="lede reveal">Two of Vietnam&rsquo;s most recognisable early-stage investors, who left the top of their fields to build the fund they wished existed.</p>
+
+      <div class="founders">
+        <!-- Shark Dzung -->
+        <article class="founder reveal">
+          <div class="fphoto dz">
+            <img src="./assets/dzung.jpg" alt="Nguy&#7877;n M&#7841;nh D&#361;ng, co-founder and General Partner of Do Ventures" width="1000" height="666">
+            <div class="cap"><div class="nm">Nguy&#7877;n M&#7841;nh D&#361;ng</div><div class="rl">&ldquo;Shark Dzung&rdquo; &middot; Co-founder &amp; General Partner</div></div>
+          </div>
+          <div class="fbody">
+            <p>Spent roughly a decade leading <b>CyberAgent Ventures</b> across Vietnam and Thailand &mdash; an early backer of <b>Tiki</b>, <b>Foody</b> and a generation of the country&rsquo;s first internet companies &mdash; before becoming a household name as a judge on <b>Shark Tank Vietnam</b>.</p>
+            <p>He named the fund <b>&ldquo;Do&rdquo;</b> on a simple belief: everyone has ideas, but only by <em>doing</em> do you learn what actually works for users.</p>
+          </div>
+          <div class="fcred">
+            <div class="crow"><div class="k">Before</div><div class="v">Head of CyberAgent Ventures &mdash; Vietnam &amp; Thailand</div></div>
+            <div class="crow"><div class="k">Public</div><div class="v">Judge, Shark Tank Vietnam</div></div>
+            <div class="crow"><div class="k">At Do</div><div class="v">Co-founder &amp; General Partner, since 2020</div></div>
+          </div>
+        </article>
+
+        <!-- Uyen Vy -->
+        <article class="founder reveal">
+          <div class="fphoto vy">
+            <img src="./assets/uyen-vy.png" alt="L&ecirc; Ho&agrave;ng Uy&ecirc;n Vy, co-founder and General Partner of Do Ventures" width="366" height="620">
+            <div class="cap"><div class="nm">L&ecirc; Ho&agrave;ng Uy&ecirc;n Vy</div><div class="rl">Co-founder &amp; General Partner</div></div>
+          </div>
+          <div class="fbody">
+            <p>Former <b>CEO of Adayroi</b>, VinGroup&rsquo;s e-commerce arm, and a General Partner at <b>ESP Capital</b> &mdash; an operator who has both built and backed at scale. A <b>Forbes Vietnam 30 Under 30</b> honouree.</p>
+            <p>She leads Do Ventures as one of the region&rsquo;s foremost <b>women-led</b> funds &mdash; the reason ADI chose it to anchor a gender-lens mandate in Vietnam.</p>
+          </div>
+          <div class="fcred">
+            <div class="crow"><div class="k">Before</div><div class="v">CEO, Adayroi (VinGroup) &middot; GP, ESP Capital</div></div>
+            <div class="crow"><div class="k">Honours</div><div class="v">Forbes Vietnam 30 Under 30</div></div>
+            <div class="crow"><div class="k">At Do</div><div class="v">Co-founder &amp; General Partner, since 2020</div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 08 AUTHORITY — the Report ============ -->
+  <section id="report" class="sec-pad-sm rule">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span class="num">08</span> Authority <span class="line"></span></p>
+      <h2 class="sec-head reveal">We wrote the book on<br><em>Vietnamese venture.</em></h2>
+      <p class="lede reveal">The annual benchmark the market, the media and the ministries cite. We don&rsquo;t just invest in the ecosystem &mdash; we measure it.</p>
+
+      <div class="report-card reveal">
+        <div class="rcov">
+          <img src="./assets/reports/vietnam-innovation-report-2026-web.jpg" alt="Cover of the Vietnam Innovation &amp; Private Capital Report 2026" width="1400" height="788" loading="lazy">
+        </div>
+        <div class="rbody">
+          <span class="rk">Annual &middot; 2026 edition</span>
+          <h3>Vietnam Innovation &amp; Private Capital Report</h3>
+          <span class="rs">Capital markets &middot; PE &amp; VC &middot; structural reform</span>
+          <div class="rstat-row tnum">
+            <span class="rst"><b><span class="u">US$</span>4.5B</b> private capital, 2025</span>
+            <span class="rst"><b><span class="u">US$</span>509M</b> VC &mdash; up 28%</span>
+            <span class="rst"><b>#1</b> VN-Index in ASEAN</span>
+          </div>
+          <div class="rgo">
+            <a class="btn btn-on-dark" href="https://doventures.vc/en/insights/reports/vietnam-innovation-and-private-capital-report-2026" target="_blank" rel="noopener">Read the 2026 Report <span class="arrow">&#8599;</span></a>
+            <span class="rnote">Free to read &mdash; hosted at doventures.vc.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 09 CLOSING CTA ============ -->
+  <section id="submit-cta" class="sec-pad rule">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span class="num">09</span> Work with us <span class="line"></span></p>
+      <div class="contact-wrap">
+        <div class="reveal">
+          <h2 class="contact-h">Building something<br>daring in Vietnam?</h2>
+          <p class="contact-p">Seed to Series&nbsp;B. Consumer, SME digitalization, artificial intelligence, climate. Send the deck &mdash; a partner reads it.</p>
+          <div class="contact-meta">
+            <a href="mailto:contact@doventures.vc">contact@doventures.vc</a>
+            <span>23.01, 9&ndash;11 T&ocirc;n &#272;&#7913;c Th&#7855;ng, District&nbsp;1, Ho Chi Minh City</span>
+          </div>
+        </div>
+        <div class="reveal" style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
+          <a class="btn btn-primary" href="./index.html#submit">Submit your startup <span class="arrow">&rarr;</span></a>
+          <a class="btn btn-ghost" href="./index.html">Back to home <span class="arrow">&rarr;</span></a>
+          <p class="cnote" style="margin-top:6px">We read every submission. No warm intro required.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <div class="foot-logo"><img src="./assets/do-ventures-logo.svg" alt="Do Ventures" width="44" height="34"></div>
+          <p>Do Ventures is an early-stage venture capital firm in Ho Chi Minh City, backing Vietnam&rsquo;s most ambitious founders from seed to Series&nbsp;B &mdash; and author of the annual Vietnam Innovation &amp; Private Capital Report.</p>
+          <span class="bl">Grow by doing.</span>
+        </div>
+        <div class="foot-col">
+          <h4>Fund</h4>
+          <a href="./index.html">Home</a>
+          <a href="./about.html" aria-current="page">About</a>
+          <a href="./index.html#portfolio">Portfolio</a>
+          <a href="./index.html#submit">Submit your startup</a>
+        </div>
+        <div class="foot-col">
+          <h4>Follow</h4>
+          <a href="https://www.linkedin.com/company/67994779" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://facebook.com/doventures.vc" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://doventures.vc" target="_blank" rel="noopener">doventures.vc</a>
+          <span style="display:block;color:rgba(255,255,255,0.5);font-size:var(--small);padding-top:8px;font-family:var(--mono);letter-spacing:0.04em;">TikTok &middot; @dotoearn</span>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span class="fb">&copy; 2026 Do Ventures &middot; Ho Chi Minh City, Vietnam</span>
+        <span class="fb"><span class="g">&#10022;</span> Grow by doing &mdash; l&agrave;m nhi&#7873;u h&#417;n &#273;&#7875; g&#7863;p may nhi&#7873;u h&#417;n.</span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<!-- GEO / LLM structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "About Do Ventures",
+  "url": "https://doventures.vc/en/about",
+  "about": {
+    "@type": "Organization",
+    "name": "Do Ventures",
+    "url": "https://doventures.vc",
+    "foundingDate": "2020",
+    "description": "Do Ventures is a venture capital firm that focuses on making investments in high-impact companies in Vietnam and Southeast Asia. Its US$50M Fund I is backed by Naver, Sea, Vertex Holdings and Woowa Brothers, investing seed to Series B across 22+ companies.",
+    "address": {"@type": "PostalAddress", "streetAddress": "23.01, 9-11 Ton Duc Thang, District 1", "addressLocality": "Ho Chi Minh City", "addressCountry": "VN"},
+    "email": "contact@doventures.vc",
+    "founder": [
+      {"@type": "Person", "name": "Nguyen Manh Dung", "alternateName": "Shark Dzung", "jobTitle": "Co-founder & General Partner"},
+      {"@type": "Person", "name": "Le Hoang Uyen Vy", "jobTitle": "Co-founder & General Partner"}
+    ],
+    "sameAs": ["https://www.linkedin.com/company/67994779", "https://facebook.com/doventures.vc"]
+  }
+}
+</script>
+
+<script src="./assets/site.js"></script>
+<div class="sb-badge" style="position:fixed;top:16px;right:16px;z-index:999;font:600 0.68rem/1 -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border:1px solid currentColor;border-radius:4px;opacity:.55;pointer-events:none">Storyboard</div>
+
+<style>.ribbon,.sb-badge{display:none!important}
+.ang-disclaimer{position:relative;z-index:2147483647;display:block;background:#141210;color:#f5f0e8;font:500 13px/1.5 -apple-system,'Helvetica Neue',sans-serif;text-align:center;padding:12px 16px}
+.ang-disclaimer a{color:#f2b53a;text-decoration:underline}</style>
+<div class="ang-disclaimer">Unsolicited concept redesign by Angara &mdash; not affiliated with Do Ventures. See the official site &rarr; <a href="https://doventures.vc" target="_blank" rel="noopener noreferrer">doventures.vc</a></div>
+
